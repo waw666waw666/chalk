@@ -226,7 +226,11 @@ function assembleStyles() {
 					blue = (remainder % 6) / 5;
 				}
 
-				const value = Math.max(red, green, blue) * 2;
+				// Round the value the way color-convert's `rgb.ansi16` does
+				// (`Math.round(value / 50)` on the HSV value): without this,
+				// the `value === 2` promotion below is unreachable for the
+				// grayscale ramp, whose brightest shade only reaches 1.87.
+				const value = Math.round(Math.max(red, green, blue) * 2);
 
 				if (value === 0) {
 					return 30;
